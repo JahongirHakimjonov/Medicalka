@@ -1,0 +1,9 @@
+#!/bin/bash
+
+set -o errexit
+set -o nounset
+
+echo "Starting Celery beat..."
+rm -f '/tmp/celerybeat.pid'
+celery -A core.celery_app:celery_app beat --loglevel=info \
+  --schedule=/tmp/celerybeat-schedule --pidfile=/tmp/celerybeat.pid
